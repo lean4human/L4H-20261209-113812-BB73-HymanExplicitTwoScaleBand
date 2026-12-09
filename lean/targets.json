@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-113812-BB73-HymanExplicitTwoScaleBand",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give an explicit constant $C>0$ such that for every real cutoff $N\\ge 10^{19}$ and every decimal leading digit $d\\in\\{1,\\ldots,9\\}$, the coefficients defined below give the bound\n\n$$\n\\left|\\frac{\\pi_d(N)}{\\pi(N)}-P_d(\\eta)-\\frac{\\Phi_d(\\eta)}{K}\\right|\n\\le \\frac{C}{K^2}.\n$$\n\nHyman asks whether Dusart’s inequalities or sharper explicit prime-counting estimates can produce such a constant. The Lean target asks for one constant that works at all the stated cutoffs and for all nine digits.",
+          "title": "Hyman’s explicit two-scale band for the leading digits of primes",
+          "value": "An explicit constant bounds the error of the two-term approximation at each cutoff, including cutoffs within a decade and at powers of ten."
+        },
+        "zh": {
+          "statement": "给出一个明确的常数 $C>0$，使得对每个实数截点 $N\\ge 10^{19}$ 和每个十进制首位数字 $d\\in\\{1,\\ldots,9\\}$，由下述系数得到的误差满足\n\n$$\n\\left|\\frac{\\pi_d(N)}{\\pi(N)}-P_d(\\eta)-\\frac{\\Phi_d(\\eta)}{K}\\right|\n\\le \\frac{C}{K^2}.\n$$\n\nHyman 问能否从 Dusart 的不等式或更精确的显式素数计数估计得到这样的常数。Lean 目标要求同一个常数适用于上述所有截点和九个数字。",
+          "title": "Hyman 的素数首位数字显式双尺度误差带",
+          "value": "显式常数为每个截点上的两项近似提供可计算的误差界，涵盖十进制幂之间的截点以及十进制幂处的截点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "James M. Hyman"
+        ],
+        "locator": "§6.1, Open Problem 1, “An explicit two-scale band,” printed and PDF p. 22. Theorem 2.1 and equations (2)–(4), pp. 6–8, and Corollary 2.2, pp. 8–9, specify the coefficients.",
+        "path": "README.md",
+        "prior_credit": "Hyman poses the question in §6.1. Theorem 2.1 gives the two-scale expansion with an unspecified constant, and Corollary 3.2 gives an explicit estimate at powers of ten. TrureTuring records Hyman.strict_band with C = 3, using Schoenfeld’s estimate and the repository’s formal Riemann hypothesis theorem as a dependency.",
+        "revision": "b0ab6f66b306a6ffe03e05b98dd46a234112f40b",
+        "sha256": "4d54d9f5e34cf074a66d62e3e4bae5c2e839d400e3a40482688e65f812fd2f40"
+      },
+      "state": "preparing",
+      "target_digest": "2837f374930bce01fba974d56634d3a362d0449a3de38239b9f17ab9e1df1cb0"
+    }
+  }
 }
