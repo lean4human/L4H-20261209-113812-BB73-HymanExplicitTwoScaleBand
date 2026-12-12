@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The weak hypotheses include the threshold cutoff, integer and noninteger cutoffs above it, and both extreme digits one and nine.",
+      "clause": "uniform-quantifiers",
+      "conclusion": "A single eligible witness bounds the absolute error for every admissible pair of cutoff and digit.",
+      "definitions": "The real variable is the cutoff and the natural variable is its prime leading-digit category. A positive real constant controls the band width.",
+      "dependencies": "The quantifier claim uses the two coefficients from the paper and the inclusive prime counts defined in the following clauses.",
+      "hypotheses": "The real cutoff is at least ten to the nineteenth power, and the digit is an integer from one through nine, inclusively.",
+      "nonvacuity": "The threshold cutoff and digit one give an admissible pair, and each of the eight other digits is also covered at the same cutoff.",
+      "quantifiers": "One positive real constant is chosen before every real cutoff and every natural digit. This choice gives uniformity in both variables.",
+      "scope_and_credit": "This is the uniform scope of Hyman’s Open Problem One. Writing one constant for all digits is faithful to the nine-digit family in Theorem Two point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime equal to the cutoff is included. Between integers, the natural floor gives the same count. A digit interval includes its left endpoint and excludes its right endpoint.",
+      "clause": "inclusive-prime-counts",
+      "conclusion": "Both counts coincide with the prime counts through the real cutoff, with the numerator restricted to the designated first digit.",
+      "definitions": "The digit test is membership in the union of left-closed, right-open decimal intervals. Nat.count ranges below the natural floor plus one, and the ratio denominator uses the inclusive prime-counting function at the natural floor.",
+      "dependencies": "The numerator uses Nat.count and the integer-indexed union of Set.Ico intervals. The denominator in the bound uses Nat.primeCounting.",
+      "hypotheses": "The cutoff is positive by the threshold hypothesis. Each counted natural is prime, and each numerator prime belongs to the interval union for the chosen digit.",
+      "nonvacuity": "The prime two is in the total count at every allowed cutoff because the cutoff is at least ten to the nineteenth power.",
+      "quantifiers": "For each admissible cutoff and digit, the numerator counts all qualifying primes and the digit test ranges over all integer interval exponents.",
+      "scope_and_credit": "Theorem Two point One and the notation table define the inclusive counts. The half-open intervals express the same decimal leading-digit convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a power of ten the index takes the new decade value and the significand is one. At any integer significand the fractional part is zero.",
+      "clause": "cutoff-scales",
+      "conclusion": "Under the threshold hypothesis the natural floors coincide with the ordinary floors, so all four expressions agree with the printed decomposition.",
+      "definitions": "The decade index is the floor of the base-ten logarithm. The significand is the cutoff divided by the corresponding power of ten. Its floor and fractional part are the paper’s integer and fractional significand variables.",
+      "dependencies": "The definitions use Mathlib’s natural floor and real base-ten logarithm, with ordinary real division and natural exponentiation.",
+      "hypotheses": "The threshold ensures that the cutoff logarithm is nonnegative. The chosen power of ten puts the significand between one inclusive and ten exclusive.",
+      "nonvacuity": "At the minimum cutoff the floor index is nineteen. The cutoff scale denominator is positive for every admissible cutoff.",
+      "quantifiers": "The floor decomposition is evaluated at each real cutoff allowed by the outer quantifier, and the resulting significand is used for all nine digits.",
+      "scope_and_credit": "The cutoff decomposition is stated in Hyman’s Theorem Two point One and notation table. The envelope uses the same decade index as Open Problem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integer significand the equal-digit branch has zero fractional part and zero partial log-width. At significand one the leading term is one ninth and the correction is the endpoint digit constant.",
+      "clause": "two-scale-coefficients",
+      "conclusion": "The expanded branches in the leading term give one plus nine times the digit weight over nine times the significand. The correction multiplies that term divided by the natural logarithm of ten by the printed difference.",
+      "definitions": "The full and partial branches use strict comparison and equality with the significand floor. The two log-widths, the digit constant by change of base, and the correction factors have the signs and denominators of Equations Three and Four.",
+      "dependencies": "The target expands the same indicator expressions as conditional branches and uses the preceding significand floor and fractional part, together with Mathlib’s real logarithm.",
+      "hypotheses": "The significand lies from one inclusive to ten exclusive and the digit is positive. All arguments of the printed natural logarithms are positive.",
+      "nonvacuity": "The denominator built from the digit weight is at least one ninth, and the significand and natural logarithm of ten are positive.",
+      "quantifiers": "The coefficient definitions apply to each allowed digit and the significand of every allowed real cutoff.",
+      "scope_and_credit": "Theorem Two point One and Equations Three and Four supply the terms, and Corollary Two point Two supplies the digit constant. The paper credits earlier authors for the limit law and the first correction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality holds at the lower threshold and at powers of ten. The non-strict relation also permits the error to reach the stated radius.",
+      "clause": "absolute-error-band",
+      "conclusion": "The non-strict inequality expresses membership in the closed band whose center is the two term approximation and whose half-width is the positive constant divided by the squared decade index.",
+      "definitions": "The expression inside the absolute value is the inclusive ratio minus the leading term minus the correction divided by the decade index.",
+      "dependencies": "The proof can take the explicit witness three from the second conjunct of the fixed Trureturing declaration by weakening its strict inequality.",
+      "hypotheses": "The real cutoff lower bound and the inclusive digit bounds are all the hypotheses of the target. The target uses the paper’s coefficient definitions.",
+      "nonvacuity": "The absolute error, prime ratio, and error radius are defined throughout the cutoff range because the prime count and decade index are positive.",
+      "quantifiers": "The inequality follows the universal cutoff and digit quantifiers under a single existential positive real constant.",
+      "scope_and_credit": "Hyman posed the uniform numerical band in Open Problem One. The fixed Trureturing proof uses Schoenfeld’s bound with its library theorem for the Riemann hypothesis. The estimates named by Hyman are recorded in the source statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd18b031a848d6bfd1b6355bf656e41fb09568e2066fcde4d11a2b3c5f2c9971",
+  "repository": "lean4human/L4H-20261209-113812-BB73-HymanExplicitTwoScaleBand",
+  "reviewer_operation": "site-review-x1bxX1Nby2Lj58NQXQP8im9gmosaLzN9B8STTSise7M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Open Problem One in Hyman’s first preprint version asks for a certified band from ten to the nineteenth power onward. The clauses account for the explicit positive constant, its uniform scope, the inclusive prime counts and digit intervals, the cutoff decomposition and each printed coefficient, and the direction and radius of the bound. The target captures the numerical demand, and the existing formal solution gives the concrete witness three. The proof route through the estimates mentioned by Hyman is recorded as part of the source context.",
+  "source_digest": "4d54d9f5e34cf074a66d62e3e4bae5c2e839d400e3a40482688e65f812fd2f40",
+  "target_id": "proposition"
+}
