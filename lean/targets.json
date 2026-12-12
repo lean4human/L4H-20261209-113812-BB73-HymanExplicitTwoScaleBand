@@ -24,6 +24,30 @@
           "value": "显式常数为每个截点上的两项近似提供可计算的误差界，涵盖十进制幂之间的截点以及十进制幂处的截点。"
         }
       },
+      "review": {
+        "boundary_cases": "Integer significands have zero fractional remainder. An exact power of ten has significand one in the new decade. The prime counts include primes equal to the cutoff, and digit intervals are closed on the left and open on the right.",
+        "correspondence": {
+          "conclusion": "The closed band is written as an absolute-error upper bound after subtracting the leading term and the correction divided by the decade index.",
+          "correspondence": "The frozen definitions express the printed partial-decade contributions using conditionals. The end points of the centered interval yield exactly the non-strict absolute-value inequality in the target.",
+          "definitions": "The inclusive prime counts and the floor decomposition agree with Theorem Two point One. The leading and correction terms agree with Equations Three and Four and the decade-endpoint coefficient formula in Corollary Two point Two.",
+          "hypotheses": "The cutoff is real and at least ten to the nineteenth power. The digit is an integer from one through nine. The band constant is a positive real chosen before either universal quantifier.",
+          "reviewer": "site-review-x1bxX1Nby2Lj58NQXQP8im9gmosaLzN9B8STTSise7M",
+          "scope": "The statement includes all real cutoffs in the stated range and all nine digits. The paper asks about Dusart’s estimates and sharper estimates as a route to an explicit value. The target records the numerical claim. The later fixed proof supplies the witness three.",
+          "source_statement": "Hyman’s first preprint version asks in Section Six point One, Open Problem One, for a certified two-scale band with a uniform explicit constant from ten to the nineteenth power onward."
+        },
+        "dependencies": "The target uses Mathlib logarithms, floors, sets, and prime counting. The registered proof uses the second strict inequality of the Trureturing theorem, whose proof calls Schoenfeld’s estimate with the library’s Riemann hypothesis theorem.",
+        "domains": "The cutoff, its significand and the band constant are real. The digit, its significand floor and the decade index are natural numbers in Lean, and the leading-digit intervals use integer exponents.",
+        "evidence": {
+          "audit_sha256": "b5fe4a6a41585a12a3597eab5834637de4f1f34ed98066fbf09c8011157ba786",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd18b031a848d6bfd1b6355bf656e41fb09568e2066fcde4d11a2b3c5f2c9971"
+        },
+        "nonvacuity": "The threshold itself and each of the nine digits are allowed. The decade index is at least nineteen and the total prime count is positive since the cutoff includes the prime two. The leading denominator and the correction denominator are positive throughout the admissible range.",
+        "preparer": "site-publication-b0ab6f66b306a6ffe03e05b98dd46a234112f40b",
+        "reviewer": "site-review-x1bxX1Nby2Lj58NQXQP8im9gmosaLzN9B8STTSise7M",
+        "source_sha256": "4d54d9f5e34cf074a66d62e3e4bae5c2e839d400e3a40482688e65f812fd2f40",
+        "target_digest": "2837f374930bce01fba974d56634d3a362d0449a3de38239b9f17ab9e1df1cb0"
+      },
       "source": {
         "authors": [
           "James M. Hyman"
@@ -34,7 +58,7 @@
         "revision": "b0ab6f66b306a6ffe03e05b98dd46a234112f40b",
         "sha256": "4d54d9f5e34cf074a66d62e3e4bae5c2e839d400e3a40482688e65f812fd2f40"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2837f374930bce01fba974d56634d3a362d0449a3de38239b9f17ab9e1df1cb0"
     }
   }
